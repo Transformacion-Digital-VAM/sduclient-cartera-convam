@@ -29,10 +29,10 @@
 //     try {
 //       console.log('Cerrando sesión...');
 //       await this.authService.logout();
-      
+
 //       // Redirigir al login después de cerrar sesión
 //       this.router.navigate(['/login']);
-      
+
 //       console.log('Sesión cerrada exitosamente');
 //     } catch (error) {
 //       console.error('Error al cerrar sesión:', error);
@@ -67,8 +67,9 @@ export class NavComponent implements OnInit, OnDestroy {
   public isEjecutiva = false;
   public isTesoreria = false;
   public isCoordinador = false;
+  public isMinistracion = false;
 
-  constructor(private authService: AuthService, private router: Router) {}
+  constructor(private authService: AuthService, private router: Router) { }
 
   ngOnInit(): void {
     this.sub = this.authService.getUserObservable().subscribe(user => {
@@ -77,6 +78,7 @@ export class NavComponent implements OnInit, OnDestroy {
       this.isCoordinador = !!user && user.rol_id === 3;
       this.isTesoreria = !!user && user.rol_id === 2;
       this.isEjecutiva = !!user && user.rol_id === 1;
+      this.isMinistracion = !!user && user.rol_id === 5;
     });
   }
 

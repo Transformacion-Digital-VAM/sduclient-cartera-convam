@@ -59,6 +59,7 @@ export class AuthService {
       case 3: return '/domiciliacion';
       case 2: return '/dashboard';
       case 1: return '/solicitud';
+      case 5: return '/dashboard';
       default: return '/dashboard';
     }
   }
@@ -584,6 +585,7 @@ export class AuthService {
       case 2: return 'tesoreria';
       case 3: return 'coordinador';
       case 4: return 'administrador';
+      case 5: return 'ministracion';
       default: return '';
     }
   }
@@ -633,6 +635,8 @@ export class AuthService {
       case 'tesoreria':
         return '/solicitud';
       case 'ejecutiva':
+        return '/dashboard';
+      case 'ministracion':
         return '/dashboard';
       default:
         return '/dashboard';
